@@ -50,7 +50,7 @@
   :root { --fs-h1: 32px; --fs-h2: 26px; --fs-texto: 15px; }
 }
 @media (max-width: 767px) {
-  :root { --fs-h1: 28px; --fs-h2: 24px; --fs-texto: 14px; }
+  :root { --fs-h1: 28px; --fs-h2: 24px; --fs-texto: 16px; }
 }
 
 /* ==========================================================================
@@ -60,22 +60,52 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 96px;
   text-size-adjust: 100%;
   -webkit-text-size-adjust: 100%;
   text-rendering: optimizeLegibility;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms; }
+}
+
+/* Enlace de salto para navegación por teclado */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 2000;
+  padding: 12px 18px;
+  background: var(--c-verde-iris-profundo);
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 0 0 var(--radius) 0;
+}
+
+.skip-link:focus {
+  left: 12px;
+  top: 12px;
+}
+
+/* Indicador visible de foco para teclado */
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--c-verde-iris-profundo);
+  outline-offset: 2px;
 }
 
 body {
   margin: 0;
   min-height: 100vh;
   font-family: var(--ff-texto);
+  font-size: var(--fs-texto);
   color: var(--c-verde-iris-profundo);
   background: var(--c-gris-claro-frio);
   line-height: 1.6;
 }
-
-/* Evita que el menú sticky tape los títulos al navegar */
-section[id] { scroll-margin-top: 110px; }
 
 /* ==========================================================================
    3. HEADER (Identidad y Logo)
@@ -91,11 +121,11 @@ header {
   max-width: var(--container);
   margin: 0 auto;
   display: grid;
-  grid-template-columns: 15% 60% 25%;
+  grid-template-columns: auto 1fr;
   align-items: center;
-  height: 92px;
-  padding: 0 24px;
-  gap: 12px;
+  min-height: 92px;
+  padding: 14px 24px;
+  gap: 16px;
 }
 
 .brand-mark {
@@ -143,16 +173,21 @@ header {
   padding: 0 24px;
 
   display: grid;
-  grid-template-columns: 120px 1fr auto;
+  grid-template-columns: 1fr auto;
   align-items: center;
   gap: 16px;
 }
 
 .menu-toggle {
   display: none;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 6px;
   border: none;
+  border-radius: 10px;
   background: transparent;
   font-size: 1.8rem;
+  line-height: 1;
   cursor: pointer;
   color: var(--c-verde-iris-profundo);
 }
@@ -201,14 +236,14 @@ header {
 }
 
 .btn--primary {
-  background: var(--c-verde-agua-integrado);
-  color: #fff;
-  border: 1px solid rgba(31, 35, 40, 0.10);
+  background: var(--c-verde-iris-profundo);
+  color: #ffffff;
+  border: 1px solid rgba(31, 35, 40, 0.14);
   box-shadow: 0 8px 16px rgba(31, 35, 40, 0.12);
 }
 
 .btn--primary:hover {
-  background: var(--c-verde-agua-vivo);
+  background: var(--c-azul-gris-profundo);
   transform: translateY(-1px);
 }
 
@@ -287,11 +322,44 @@ section {
 }
 
 /* Ajustes internos sección contacto */
-#contacto h3,
+#contacto h2,
 #contacto p,
 #contacto a,
 #contacto span {
   color: #ffffff;
+}
+
+#contacto a:focus-visible {
+  outline: 3px solid var(--c-girasol-ambar);
+  outline-offset: 2px;
+}
+
+.contacto__lista {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.contacto__lista a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: var(--radius);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.10);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color var(--t-fast), transform var(--t-fast);
+}
+
+.contacto__lista a:hover {
+  background: rgba(255, 255, 255, 0.20);
+  transform: translateY(-1px);
 }
 
 .hero-content {
@@ -321,8 +389,9 @@ section {
   box-shadow: 0 12px 30px rgba(31, 35, 40, 0.12);
 }
 
-h1 { font-family: var(--ff-titulo); font-size: var(--fs-h1); font-weight: var(--fw-h1); color: var(--c-mauve-profundo); }
-h2 { font-family: var(--ff-acento); font-size: var(--fs-h2); font-weight: var(--fw-h2); color: var(--c-azul-gris-profundo); }
+h1 { font-family: var(--ff-titulo); font-size: var(--fs-h1); font-weight: var(--fw-h1); color: var(--c-mauve-profundo); margin: 0 0 8px; }
+.hero-subtitle { font-family: var(--ff-acento); font-size: var(--fs-h2); font-weight: var(--fw-h2); color: var(--c-azul-gris-profundo); margin: 0 0 16px; line-height: 1.25; }
+main section h2 { font-family: var(--ff-titulo); font-size: var(--fs-h3); font-weight: var(--fw-h3); color: var(--c-azul-gris-profundo); margin-top: 0; }
 
 .about-section {
   display: flex;
@@ -391,17 +460,18 @@ footer {
 /* ==========================================================================
    7. RESPONSIVO (Ajustes finales)
    ========================================================================== */
-@media (max-width: 720px) {
+@media (max-width: 767px) {
   .header-top {
     grid-template-columns: 1fr;
-    height: auto;
+    justify-items: center;
     padding: 20px;
     text-align: center;
   }
   .brand-mark { margin: 0 auto; }
-  .nav-cta { display:  inline-flex; } 
 
-    .hero-content {
+  .hero-content,
+  .about-section,
+  .blog-section {
     flex-direction: column;
     text-align: center;
   }
@@ -410,23 +480,14 @@ footer {
     width: 240px;
   }
 
-  .about-section {
-  flex-direction: column;
-  text-align: center;
-}
+  .about-img,
+  .blog-image {
+    width: 220px;
+  }
 
-.about-img {
-  width: 220px;
-}
-
-.blog-section {
-  flex-direction: column;
-  text-align: center;
-}
-
-.blog-image {
-  width: 220px;
-}
+  .contacto__lista {
+    justify-content: center;
+  }
 
   .nav-inner {
     grid-template-columns: auto 1fr;
@@ -448,7 +509,8 @@ footer {
     display: none;
 
     position: absolute;
-    top: 58px;
+    top: 100%;
+    margin-top: 8px;
     left: 16px;
     right: 16px;
     z-index: 1200;

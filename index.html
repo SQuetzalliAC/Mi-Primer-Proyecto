@@ -16,10 +16,11 @@
 </head>
 
 <body>
-          <!--Header tendra dos secciones Top y Nav -->
+  <a class="skip-link" href="#contenido-principal">Ir al contenido principal</a>
+  <!-- Encabezado con identidad visual -->
   <header>
     <div class="header-top">
-      <svg class="sunflower" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Girasol abstracto Quetz">
+      <svg class="sunflower" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false">
         <defs>
           <radialGradient id="sunCore" cx="50%" cy="50%" r="60%">
             <stop offset="0%" stop-color="#F2C94C"/>
@@ -36,6 +37,7 @@
           </g>
           <use href="#petalGroup" transform="rotate(30)"/>
           <use href="#petalGroup" transform="rotate(60)"/>
+          <use href="#petalGroup" transform="rotate(90)"/>
           <use href="#petalGroup" transform="rotate(120)"/>
           <use href="#petalGroup" transform="rotate(150)"/>
           <use href="#petalGroup" transform="rotate(180)"/>
@@ -59,11 +61,11 @@
 <div class="header-nav">
   <div class="nav-inner">
 
-    <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú">
-      ☰
+    <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-menu">
+      <span aria-hidden="true">☰</span>
     </button>
 
-    <nav class="nav-menu" id="nav-menu">
+    <nav class="nav-menu" id="nav-menu" aria-label="Navegación principal">
       <a href="#inicio">Inicio</a>
       <a href="#sobre-mi">Sobre mí</a>
       <a href="#portafolio">Portafolio</a>
@@ -76,16 +78,16 @@
   </div>
 </div>
 
-          <!--0601 Hero, apartado donde se mostrara la presentación del sitio. Aqui, aprendi como ingresar una imagen. la del hero es en .png -->
-  <main>
+  <!-- 0601 Hero: presentación del sitio -->
+  <main id="contenido-principal">
     <section class="hero-content" id="inicio">
 
   <div class="hero-text">
     <h1>Quetzalli</h1>
 
-    <h2>Enfermería, información y tecnología en salud</h2>
+    <p class="hero-subtitle">Enfermería, información y tecnología en salud</p>
 
-    <p>Hola 👋 y bienvenida/o a mi primer sitio profesional.</p>
+    <p>Hola <span aria-hidden="true">👋</span> y bienvenida/o a mi primer sitio profesional.</p>
 
     <p>
       Sitio profesional de Quetzalli, quien cuenta con un perfil de enfermera
@@ -94,13 +96,13 @@
       Trabajo de la mano de JCDLCE quien me asesora y acompaña en este proceso.
     </p>
 
-    <p>Este sitio se construye cada día 🛠️✨</p>
+    <p>Este sitio se construye cada día <span aria-hidden="true">🛠️✨</span></p>
   </div>
 
   <div class="hero-image-container">
     <img 
       src="assets/img/ImagenEnfermera.png"
-      alt="Imagen representativa del sitio"
+      alt="Ilustración de enfermera trabajando con tecnología e información en salud"
       class="hero-image"
     >
   </div>
@@ -112,13 +114,13 @@
   <div class="about-image">
     <img 
       src="assets/img/CaringHeart.png" 
-      alt="Caring Heart"
+      alt="Ilustración de un corazón en tonos verdes representando el cuidado en enfermería"
       class="about-img"
     >
   </div>
 
   <div class="about-text">
-    <h3>Sobre mí</h3>
+    <h2>Sobre mí</h2>
 
     <p>
       Soy Licenciada en Enfermería y Obstetricia por la UNAM,
@@ -141,21 +143,21 @@
 </section>
 
     <section id="portafolio">
-      <h3>Portafolio</h3>
-      <p>Trabajando de la mano con los proyectos de la fuerza laboral en enfermería del Sistema de Información de Recursos Humanos en Enfermería (SIARHE). </p>
-      <p> Colaboración en el curso de Prescipción de Medicamentos en Enfermería, del Programa para el Bienestar Salud Casa por Casa.</p>
+      <h2>Portafolio</h2>
+      <p>Trabajando de la mano con los proyectos de la fuerza laboral en enfermería del Sistema de Información de Recursos Humanos en Enfermería (SIARHE).</p>
+      <p>Colaboración en el curso de Prescripción de Medicamentos en Enfermería, del Programa para el Bienestar Salud Casa por Casa.</p>
     </section>
 
     <section id="servicios">
-      <h3>Servicios</h3>
-      <p>Sección destinada a en un futuro ofrecer mis servicios en enfermeria, asesoramiento en al manejo de datos, análisis de datos y trabajos como enfermera.</p>
-      <p>Dentro de los cuales se pueden destacar, atención clínica en el área de hemodiálisis y colaboración en proyectos sobre Recursos Humanos en Enfermería-</p>
+      <h2>Servicios</h2>
+      <p>Sección destinada a ofrecer en un futuro mis servicios en enfermería, asesoramiento en el manejo de datos, análisis de datos y trabajo como enfermera.</p>
+      <p>Dentro de los cuales se pueden destacar la atención clínica en el área de hemodiálisis y la colaboración en proyectos sobre Recursos Humanos en Enfermería.</p>
     </section>
 
    <section id="blog" class="blog-section">
 
   <div class="blog-text">
-    <h3>Blog</h3>
+    <h2>Blog</h2>
 
     <p>
       Espacio dedicado a compartir experiencias, aprendizajes y reflexiones
@@ -172,7 +174,7 @@
   <div class="blog-image-container">
     <img 
       src="assets/img/BlogEnfermera.png"
-      alt="Imagen representativa del blog"
+      alt="Ilustración alusiva a publicaciones sobre enfermería y herramientas digitales"
       class="blog-image"
     >
   </div>
@@ -180,29 +182,29 @@
 </section>
 
     <section id="contacto" class="contacto">
-  <h3>Contacto</h3>
+  <h2>Contacto</h2>
   <p class="contacto__intro">
     Puedes contactarme directamente o conocer más de mi trabajo profesional y técnico.
   </p>
 
   <ul class="contacto__lista">
     <li>
-      <a href="https://wa.me/525591866053" target="_blank" aria-label="Contactar por WhatsApp">
-        <span class="icon">💬</span>
+      <a href="https://wa.me/525591866053" target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp (abre en una pestaña nueva)">
+        <span class="icon" aria-hidden="true">💬</span>
         <span>WhatsApp</span>
       </a>
     </li>
 
     <li>
-      <a href="https://www.linkedin.com/in/shai-quetzalli-ac/" target="_blank" aria-label="Perfil de LinkedIn">
-        <span class="icon">💼</span>
+      <a href="https://www.linkedin.com/in/shai-quetzalli-ac/" target="_blank" rel="noopener noreferrer" aria-label="Perfil de LinkedIn (abre en una pestaña nueva)">
+        <span class="icon" aria-hidden="true">💼</span>
         <span>LinkedIn</span>
       </a>
     </li>
 
     <li>
-      <a href="https://github.com/SQuetzalliAC" target="_blank" aria-label="Perfil de GitHub">
-        <span class="icon">💻</span>
+      <a href="https://github.com/SQuetzalliAC" target="_blank" rel="noopener noreferrer" aria-label="Perfil de GitHub (abre en una pestaña nueva)">
+        <span class="icon" aria-hidden="true">💻</span>
         <span>GitHub</span>
       </a>
     </li>
@@ -211,7 +213,7 @@
   </main>
 
   <footer>
-    <p> Página en proceso 🚧 </p> 
+    <p>Página en proceso <span aria-hidden="true">🚧</span></p>
     <p>© <span id="year"></span> Shai Quetzalli Ángeles Cañas</p>
   </footer>
 
